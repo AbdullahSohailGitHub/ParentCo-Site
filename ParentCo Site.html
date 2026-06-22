@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Parent Company Website — WordPress Development | Muhammad Saim</title>
+<meta name="description" content="WordPress Development proposal for Parent Company Website — 5–6 pages, clean, professional, device-responsive. By Muhammad Saim, Elementor & WordPress Specialist." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet" />
+<style>
+/* ── RESET & BASE ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --bg:        #080C14;
+  --bg2:       #0D1220;
+  --bg3:       #111827;
+  --surface:   #151C2C;
+  --border:    rgba(255,255,255,0.07);
+  --border2:   rgba(255,255,255,0.12);
+  --blue:      #4A7CF6;
+  --blue-l:    #7AABFF;
+  --blue-dim:  rgba(74,124,246,0.12);
+  --blue-dim2: rgba(74,124,246,0.22);
+  --text:      #E6EBF5;
+  --muted:     rgba(230,235,245,0.55);
+  --faint:     rgba(230,235,245,0.28);
+  --display:   'Bricolage Grotesque', sans-serif;
+  --body:      'Plus Jakarta Sans', sans-serif;
+  --radius:    14px;
+  --radius-sm: 8px;
+}
+
+body {
+  font-family: var(--body);
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+/* ── GLOW BLOBS ── */
+.glow-wrap {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.13;
+}
+.glow-1 { width: 700px; height: 700px; background: #3A6CF4; top: -200px; left: -200px; }
+.glow-2 { width: 500px; height: 500px; background: #7C3AED; top: 40%; right: -150px; }
+.glow-3 { width: 400px; height: 400px; background: #0EA5E9; bottom: 5%; left: 30%; }
+
+/* All content above bg effects */
+nav, main, footer { position: relative; z-index: 1; }
+
+/* ── NAV ── */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 4rem;
+  position: sticky;
+  top: 0;
+  background: rgba(8,12,20,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+}
+.logo {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+.logo em { color: var(--blue); font-style: normal; }
+.nav-links { display: flex; align-items: center; gap: 2rem; }
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-btn {
+  background: var(--blue);
+  color: #fff !important;
+  padding: 0.5rem 1.3rem !important;
+  border-radius: var(--radius-sm) !important;
+  font-weight: 600 !important;
+  font-size: 0.85rem !important;
+  transition: background 0.2s, transform 0.15s !important;
+}
+.nav-btn:hover { background: #3668E0 !important; transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  padding: 7rem 4rem 5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--blue-dim);
+  border: 1px solid rgba(74,124,246,0.3);
+  color: var(--blue-l);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.38rem 1rem;
+  border-radius: 100px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+.pill-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.75); }
+}
+.hero h1 {
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: #fff;
+  margin-bottom: 1.5rem;
+}
+.hero h1 .u {
+  position: relative;
+  display: inline-block;
+  color: var(--blue-l);
+}
+.hero h1 .u::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0; right: 0;
+  height: 3px;
+  background: var(--blue);
+  border-radius: 2px;
+  opacity: 0.6;
+}
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 580px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.8;
+}
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  background: var(--blue);
+  color: #fff;
+  padding: 0.8rem 2rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background 0.2s, transform 0.15s;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover { background: #3668E0; transform: translateY(-2px); }
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  padding: 0.8rem 2rem;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border: 1px solid var(--border2);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.3); color: #fff; background: rgba(255,255,255,0.04); }
+
+/* ── FREE OFFER BAND ── */
+.offer-band {
+  max-width: 860px;
+  margin: 0 auto 4rem;
+  padding: 0 4rem;
+}
+.offer-inner {
+  background: linear-gradient(135deg, rgba(74,124,246,0.16), rgba(124,58,237,0.1));
+  border: 1px solid rgba(74,124,246,0.35);
+  border-radius: var(--radius);
+  padding: 1.6rem 2rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+.offer-icon {
+  width: 52px; height: 52px;
+  background: var(--blue-dim2);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+.offer-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--blue-l);
+  margin-bottom: 0.25rem;
+}
+.offer-desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── SECTION COMMONS ── */
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 4rem 4rem;
+}
+.eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 0.5rem;
+}
+.sec-title {
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.03em;
+  margin-bottom: 2rem;
+  line-height: 1.2;
+}
+.rule {
+  border: none;
+  border-top: 1px solid var(--border);
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+/* ── STATS ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 3.5rem;
+}
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+.stat:hover { border-color: var(--border2); }
+.stat-num {
+  font-family: var(--display);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--blue-l);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--faint);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ── PROPOSAL LETTER ── */
+.letter {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem 2.75rem;
+  position: relative;
+  overflow: hidden;
+}
+.letter::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue), #7C3AED);
+}
+.letter p {
+  font-size: 0.95rem;
+  color: rgba(230,235,245,0.8);
+  margin-bottom: 1.1rem;
+  line-height: 1.85;
+}
+.letter p:last-child { margin-bottom: 0; }
+.letter strong { color: #fff; font-weight: 600; }
+.letter .hl { color: var(--blue-l); font-weight: 600; }
+.letter-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), #7C3AED);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+.avatar-info-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #fff;
+}
+.avatar-info-role {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ── PORTFOLIO ── */
+.port-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.port-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.port-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--blue-dim), transparent);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.port-card:hover {
+  border-color: rgba(74,124,246,0.45);
+  transform: translateY(-3px);
+}
+.port-card:hover::before { opacity: 1; }
+.port-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+}
+.port-name {
+  font-weight: 700;
+  color: #fff;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+.port-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 100px;
+  background: var(--blue-dim);
+  color: var(--blue-l);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.port-industry {
+  font-size: 0.78rem;
+  color: var(--faint);
+  line-height: 1.4;
+}
+.port-url {
+  font-size: 0.75rem;
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: auto;
+  position: relative;
+  font-weight: 500;
+}
+.port-url::after { content: '↗'; font-size: 0.72rem; }
+
+/* ── PROCESS ── */
+.process-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.proc {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 1.25rem;
+  padding-bottom: 2rem;
+}
+.proc:last-child { padding-bottom: 0; }
+.proc-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+.proc-num {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--blue-dim2);
+  border: 1.5px solid rgba(74,124,246,0.4);
+  color: var(--blue-l);
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--display);
+}
+.proc-line {
+  width: 1px;
+  flex: 1;
+  background: linear-gradient(to bottom, rgba(74,124,246,0.3), rgba(74,124,246,0.05));
+  margin-top: 6px;
+  min-height: 30px;
+}
+.proc:last-child .proc-line { display: none; }
+.proc-body { padding-top: 0.4rem; }
+.proc-title {
+  font-weight: 700;
+  color: #fff;
+  font-size: 0.97rem;
+  margin-bottom: 0.3rem;
+}
+.proc-desc {
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 0.5rem;
+}
+.proc-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--blue);
+  background: var(--blue-dim);
+  border-radius: 100px;
+  padding: 0.18rem 0.6rem;
+  letter-spacing: 0.04em;
+}
+
+/* ── SKILLS ── */
+.skills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.skill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 0.38rem 0.9rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 500;
+  transition: border-color 0.2s, color 0.2s;
+}
+.skill:hover { border-color: var(--border2); color: var(--text); }
+
+/* ── TESTIMONIAL QUOTE ── */
+.quote-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.5rem 1.75rem;
+  margin: 2rem 0 0;
+}
+.quote-text {
+  font-size: 0.95rem;
+  color: rgba(230,235,245,0.75);
+  line-height: 1.8;
+  font-style: italic;
+  margin-bottom: 0.75rem;
+}
+.quote-author {
+  font-size: 0.78rem;
+  color: var(--faint);
+  font-weight: 600;
+}
+
+/* ── CTA SECTION ── */
+.cta-section {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 2rem 4rem 5rem;
+}
+.cta-card {
+  background: var(--surface);
+  border: 1px solid rgba(74,124,246,0.3);
+  border-radius: var(--radius);
+  padding: 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue), #7C3AED, #0EA5E9);
+}
+.cta-card::after {
+  content: '';
+  position: absolute;
+  bottom: -100px; left: 50%;
+  transform: translateX(-50%);
+  width: 500px; height: 300px;
+  background: var(--blue);
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.07;
+  pointer-events: none;
+}
+.cta-card h2 {
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.75rem;
+  position: relative;
+}
+.cta-card p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  max-width: 520px;
+  margin: 0 auto 2rem;
+  line-height: 1.75;
+  position: relative;
+}
+.question-card {
+  background: rgba(74,124,246,0.07);
+  border: 1px solid rgba(74,124,246,0.2);
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1.4rem;
+  text-align: left;
+  margin-bottom: 2rem;
+  position: relative;
+}
+.question-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 0.4rem;
+}
+.question-text {
+  font-size: 0.88rem;
+  color: rgba(230,235,245,0.75);
+  line-height: 1.65;
+}
+.cta-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  position: relative;
+}
+.cta-note {
+  font-size: 0.75rem;
+  color: var(--faint);
+  margin-top: 1rem;
+  position: relative;
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 100%;
+}
+.footer-logo {
+  font-family: var(--display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: rgba(230,235,245,0.3);
+  letter-spacing: -0.02em;
+}
+.footer-logo em { color: rgba(74,124,246,0.5); font-style: normal; }
+.footer-note {
+  font-size: 0.75rem;
+  color: var(--faint);
+}
+
+/* ── SCROLL ANIMATION ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links a:not(.nav-btn) { display: none; }
+  .hero { padding: 4rem 1.5rem 3rem; }
+  .offer-band { padding: 0 1.5rem; }
+  .wrap { padding: 3rem 1.5rem; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .port-grid { grid-template-columns: 1fr; }
+  .letter { padding: 1.75rem; }
+  .cta-section { padding: 1.5rem 1.5rem 3rem; }
+  .cta-card { padding: 2rem 1.5rem; }
+  footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+  .offer-inner { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- BG EFFECTS -->
+<div class="glow-wrap">
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  <div class="glow glow-3"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Saim<em>.</em>dev</a>
+  <div class="nav-links">
+    <a href="#proposal">Proposal</a>
+    <a href="#portfolio">Work</a>
+    <a href="#process">Process</a>
+    <a href="https://www.upwork.com/freelancers/~01c9f54152e37117c8" target="_blank" rel="noopener" class="nav-btn">Get Free Mockup →</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section class="hero reveal">
+  <div class="hero-pill">
+    <span class="pill-dot"></span>
+    Parent Company Website — WordPress Development
+  </div>
+  <h1>
+    A corporate site that speaks for<br/>
+    <span class="u">every brand you own.</span>
+  </h1>
+  <p class="hero-desc">
+    Muhammad Saim · WordPress & Elementor Specialist · 5–6 page build with content writing, image sourcing, and a staging preview within 5–7 days.
+  </p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Claim Free Homepage Mockup →</a>
+    <a href="#portfolio" class="btn-ghost">View Live Projects</a>
+  </div>
+</section>
+
+<!-- FREE OFFER -->
+<div class="offer-band reveal">
+  <div class="offer-inner">
+    <div class="offer-icon">🎁</div>
+    <div>
+      <div class="offer-title">Free Homepage Mockup — Zero Commitment</div>
+      <div class="offer-desc">Reply today and receive a full homepage design preview before you commit a single dollar. See exactly how your parent brand and subsidiaries will look — built for free, just for you.</div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS + PROPOSAL LETTER -->
+<section class="wrap" id="proposal">
+  <div class="reveal">
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-num">20+</div>
+        <div class="stat-label">WordPress Sites Delivered</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5–7</div>
+        <div class="stat-label">Days to Staging Preview</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Mobile Responsive</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">$20</div>
+        <div class="stat-label">Per Hour Rate</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <div class="eyebrow">The Proposal</div>
+    <div class="sec-title">Why this project is the right fit</div>
+    <div class="letter">
+      <div class="letter-meta">
+        <div class="avatar">MS</div>
+        <div>
+          <div class="avatar-info-name">Muhammad Saim</div>
+          <div class="avatar-info-role">WordPress & Elementor Specialist · Upwork Freelancer</div>
+        </div>
+      </div>
+      <p>Running a parent company with multiple subsidiaries means your homepage has to do heavy lifting — it must communicate <strong>corporate credibility</strong> while clearly separating each brand underneath. That's the exact structure challenge I've solved before, and I'd love to solve it for you.</p>
+      <p>For your 5–6 page site, here's how I'd approach it: a clean, authority-driven parent landing page, a subsidiaries section with distinct identity blocks per company, and a content architecture that's easy for non-technical staff to update long after launch. <span class="hl">I handle content writing and image sourcing as part of the build</span> — no separate handoff, no extra cost.</p>
+      <p>Timeline fits well within your one-month window. I'll have a free homepage mockup in your inbox within 24 hours of your reply, and a staging preview ready for review within 5–7 days of kickoff.</p>
+      <p>— Muhammad Saim</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule" />
+
+<!-- PORTFOLIO -->
+<section class="wrap" id="portfolio">
+  <div class="reveal">
+    <div class="eyebrow">Similar Work</div>
+    <div class="sec-title">Live WordPress sites I've built</div>
+  </div>
+  <div class="port-grid reveal">
+
+    <a class="port-card" href="https://turnuptechnologies.dev/m2m/" target="_blank" rel="noopener">
+      <div class="port-card-head">
+        <div class="port-name">M2M Enterprises</div>
+        <div class="port-badge">Multi-service</div>
+      </div>
+      <div class="port-industry">Software & Hardware Company · WordPress, WooCommerce, PHP</div>
+      <div class="port-url">turnuptechnologies.dev/m2m</div>
+    </a>
+
+    <a class="port-card" href="https://voxcity.com/en" target="_blank" rel="noopener">
+      <div class="port-card-head">
+        <div class="port-name">Vox City</div>
+        <div class="port-badge">Multi-brand</div>
+      </div>
+      <div class="port-industry">Multi-brand Travel Platform · WordPress, Node.js</div>
+      <div class="port-url">voxcity.com/en</div>
+    </a>
+
+    <a class="port-card" href="https://voxtours.com/" target="_blank" rel="noopener">
+      <div class="port-card-head">
+        <div class="port-name">Vox Tours</div>
+        <div class="port-badge">Corporate</div>
+      </div>
+      <div class="port-industry">Travel Brand Website · WordPress</div>
+      <div class="port-url">voxtours.com</div>
+    </a>
+
+    <a class="port-card" href="https://mediawizzmarketing.com/" target="_blank" rel="noopener">
+      <div class="port-card-head">
+        <div class="port-name">MediaWizz Marketing</div>
+        <div class="port-badge">Agency</div>
+      </div>
+      <div class="port-industry">Digital Marketing Agency · WordPress</div>
+      <div class="port-url">mediawizzmarketing.com</div>
+    </a>
+
+    <a class="port-card" href="https://buildmeapp.io/" target="_blank" rel="noopener">
+      <div class="port-card-head">
+        <div class="port-name">BuildMeApp</div>
+        <div class="port-badge">Company</div>
+      </div>
+      <div class="port-industry">App Development Company · WordPress</div>
+      <div class="port-url">buildmeapp.io</div>
+    </a>
+
+    <a class="port-card" href="https://surgedigitalmarketing.uk/" target="_blank" rel="noopener">
+      <div class="port-card-head">
+        <div class="port-name">Surge Digital</div>
+        <div class="port-badge">Services</div>
+      </div>
+      <div class="port-industry">Marketing Services Agency · WordPress</div>
+      <div class="port-url">surgedigitalmarketing.uk</div>
+    </a>
+
+  </div>
+
+  <div class="quote-block reveal">
+    <div class="quote-text">"All six sites above are fully live, device-tested, and delivered on schedule. Each one represents a different business structure — service company, multi-brand platform, agency — exactly the range your parent company project spans."</div>
+    <div class="quote-author">Muhammad Saim · WordPress & Elementor Specialist</div>
+  </div>
+</section>
+
+<hr class="rule" />
+
+<!-- PROCESS -->
+<section class="wrap" id="process">
+  <div class="reveal">
+    <div class="eyebrow">Delivery Plan</div>
+    <div class="sec-title">Exactly how this project runs</div>
+  </div>
+  <div class="process-list reveal">
+
+    <div class="proc">
+      <div class="proc-left">
+        <div class="proc-num">1</div>
+        <div class="proc-line"></div>
+      </div>
+      <div class="proc-body">
+        <div class="proc-title">Discovery & Sitemap</div>
+        <div class="proc-desc">Confirm subsidiary structure, page count, and navigation hierarchy. We decide upfront whether subsidiaries get dedicated subpages or featured sections — that single decision shapes everything else.</div>
+        <span class="proc-tag">Day 1</span>
+      </div>
+    </div>
+
+    <div class="proc">
+      <div class="proc-left">
+        <div class="proc-num">2</div>
+        <div class="proc-line"></div>
+      </div>
+      <div class="proc-body">
+        <div class="proc-title">Free Homepage Mockup</div>
+        <div class="proc-desc">A full visual preview of your homepage — design, layout, and content structure — delivered before a single line of code is committed. You approve, then we build.</div>
+        <span class="proc-tag">Day 2–3</span>
+      </div>
+    </div>
+
+    <div class="proc">
+      <div class="proc-left">
+        <div class="proc-num">3</div>
+        <div class="proc-line"></div>
+      </div>
+      <div class="proc-body">
+        <div class="proc-title">Full Build + Content</div>
+        <div class="proc-desc">All 5–6 pages built in Elementor. Content writing and image sourcing run in parallel with development — no waiting on a separate content team.</div>
+        <span class="proc-tag">Day 3–7</span>
+      </div>
+    </div>
+
+    <div class="proc">
+      <div class="proc-left">
+        <div class="proc-num">4</div>
+        <div class="proc-line"></div>
+      </div>
+      <div class="proc-body">
+        <div class="proc-title">Staging Review & Revisions</div>
+        <div class="proc-desc">A live staging link lands in your inbox. Review everything across desktop and mobile. Revisions continue until you're fully satisfied — no arbitrary limits.</div>
+        <span class="proc-tag">Day 8–10</span>
+      </div>
+    </div>
+
+    <div class="proc">
+      <div class="proc-left">
+        <div class="proc-num">5</div>
+        <div class="proc-line"></div>
+      </div>
+      <div class="proc-body">
+        <div class="proc-title">Launch</div>
+        <div class="proc-desc">Site goes live — mobile tested, speed optimised, SEO-ready, and fully manageable by your team without developer help.</div>
+        <span class="proc-tag">Day 11–14</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="rule" />
+
+<!-- SKILLS -->
+<section class="wrap">
+  <div class="reveal">
+    <div class="eyebrow">Tech Stack</div>
+    <div class="sec-title">What powers this build</div>
+    <div class="skills-wrap">
+      <span class="skill">WordPress</span>
+      <span class="skill">Elementor Pro</span>
+      <span class="skill">PHP</span>
+      <span class="skill">CSS3</span>
+      <span class="skill">jQuery</span>
+      <span class="skill">Custom Post Types</span>
+      <span class="skill">WooCommerce</span>
+      <span class="skill">Page Speed Optimization</span>
+      <span class="skill">On-page SEO</span>
+      <span class="skill">Mobile Responsive</span>
+      <span class="skill">Content Writing</span>
+      <span class="skill">Image Sourcing</span>
+    </div>
+  </div>
+</section>
+
+<hr class="rule" />
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-card reveal">
+    <h2>Ready to see your site before you commit?</h2>
+    <p>Reply on Upwork today and receive a full homepage mockup within 24 hours — no contracts, no obligations, just a clear preview of what your parent company site will look like.</p>
+
+    <div class="question-card">
+      <div class="question-label">One quick question</div>
+      <div class="question-text">Do the subsidiary companies need <strong style="color:#fff;">dedicated subpages</strong>, or <strong style="color:#fff;">featured sections</strong> within the main site? That single decision shapes the entire sitemap — and I'll have a wireframe ready the moment you answer.</div>
+    </div>
+
+    <div class="cta-actions">
+      <a class="btn-primary" href="https://www.upwork.com/freelancers/~01c9f54152e37117c8" target="_blank" rel="noopener">Reply on Upwork → Get Free Mockup</a>
+      <a class="btn-ghost" href="#portfolio">View Live Projects</a>
+    </div>
+    <div class="cta-note">Free mockup · No commitment · Staging preview in 5–7 days</div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Saim<em>.</em>dev</div>
+  <div class="footer-note">Muhammad Saim · WordPress & Elementor Specialist · Parent Company Website — WordPress Development</div>
+</footer>
+
+<!-- SCROLL REVEAL SCRIPT -->
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
